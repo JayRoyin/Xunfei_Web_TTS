@@ -1,0 +1,50 @@
+# 讯飞TTS WebAPI 配置文件
+# 请访问 https://console.xfyun.cn/ 获取认证信息
+
+# 认证信息
+app_id: "8bd4df56"
+api_key: "df243bcfd259d067b4a4c125cd615957"
+api_secret: "M2E2M2ExODNjNDkyZjMwNzFmNDQ4ZDZl"
+
+# 语音合成配置
+tts:
+  # 发音人: x4_xiaoyan(讯飞小燕), x4_yezi(讯飞小露), aisjiuxu(讯飞许久), aisjinger(讯飞小婧), aisbabyxu(讯飞许小宝)
+  voice_name: "x4_xiaoyan"
+  
+  # 语速 [0-100], 默认50
+  speed: 50
+  
+  # 音量 [0-100], 默认50
+  volume: 50
+  
+  # 音高 [0-100], 默认50
+  pitch: 50
+  
+  # 背景音: 0-无背景音, 1-有背景音
+  background_sound: 0
+  
+  # 文本编码: GB2312, GBK, BIG5, UNICODE, GB18030, UTF8
+  text_encoding: "UTF8"
+  
+  # 英文发音: 0-自动, 1-字母发音, 2-按词发音
+  english_pronunciation: 0
+  
+  # 数字发音: 0-自动, 1-完全数值, 2-完全字符串, 3-字符串优先
+  number_pronunciation: 0
+
+# 音频配置
+audio:
+  # 格式: raw(未压缩pcm), mp3, opus, speex
+  format: "raw"
+  
+  # 采样率: 8000, 16000
+  sample_rate: 16000
+
+# 播放配置
+playback:
+  # 是否自动播放: true/false
+  auto_play: true
+  
+  # 播放命令 (Linux常用: aplay, paplay; macOS: afplay; Windows: start)
+  # aplay -q -D plug:default output.pcm  (16bit, 16kHz, little-endian)
+  play_command: "aplay -q -f S16_LE -r 16000 -t raw -"
